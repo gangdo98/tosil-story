@@ -26,22 +26,10 @@
 
 ## 실시간 동기화 (Firebase)
 
-- 프로젝트: `tosil-story` · Realtime Database URL: `https://tosil-story-default-rtdb.firebaseio.com`
+- 프로젝트: `tosil-family` · Realtime Database URL: `https://tosil-family-default-rtdb.asia-southeast1.firebasedatabase.app` (싱가포르 리전)
 - 경로: `tosil_story/state/checks` (체크된 항목 id만 `true`로 저장)
-- 인증 없이 읽고 쓰므로, 테스트 모드 규칙이 만료되면 Firebase 콘솔 → Realtime Database → 규칙에서 아래처럼 열어 두면 됩니다.
-
-```json
-{
-  "rules": {
-    "tosil_story": {
-      ".read": true,
-      ".write": true
-    }
-  }
-}
-```
-
-- 이 규칙은 링크를 아는 사람이면 누구나 읽고 쓸 수 있다는 뜻이에요. 페이지는 `noindex`이고 메인 포털 잠금을 거쳐 들어오니 가족용으로만 공유하세요.
+- 2026-12-01에 `gangdo98@gmail.com` 계정으로 프로젝트를 새로 만들었습니다. 보안 규칙은 루트(`/`)를 막고, 이 사이트가 쓰는 `tosil_story/state/checks`만 읽고 쓰게 열어 두었습니다. DB 전체 덤프는 401로 막힙니다.
+- 규칙 요약: 루트 `.read/.write false` · `tosil_story/state/checks` · `home` · `trip/fukuoka/*` · `playroom` 열기 · `hitstay/rooms/*`는 익명 로그인 필요(방장만 패 쓰기, 자기 패만 읽기).
 
 ## 수정할 때
 
