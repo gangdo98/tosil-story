@@ -9,9 +9,9 @@
 'use strict';
 
 const SITE = 'tosil-story';
-const VERSION = '2026-11-29e';
+const VERSION = '2026-11-30a';
 const CACHE = 'tosil-pwa-' + SITE + '-' + VERSION;
-const LEGACY = ['tosil-pwa-2026-11-29a', 'tosil-pwa-2026-11-29b', 'tosil-pwa-2026-11-29c', 'tosil-pwa-2026-11-29d'];
+const LEGACY = ['tosil-pwa-2026-11-29a', 'tosil-pwa-2026-11-29b', 'tosil-pwa-2026-11-29c', 'tosil-pwa-2026-11-29d', 'tosil-pwa-2026-11-29e'];
 const SITE_BASE = new URL('./', self.location.href).pathname;   /* 예: '/', '/fukuoka-trip/' */
 const NET_TIMEOUT = 2500;
 
@@ -20,7 +20,8 @@ const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=20261128d',
+  './styles.css?v=20261130g',
+  './assets/mascot-tosili.png',
   './friend-list.js?v=20261125d',
   './app.js?v=20261128d',
   './assets/ultra-20260828-07w4d.jpg',

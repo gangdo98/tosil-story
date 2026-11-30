@@ -62,9 +62,20 @@ ul,ol{padding:0;list-style:none}
 .hero__glow{position:absolute;border-radius:50%;filter:blur(50px);z-index:-1;pointer-events:none}
 .hero__glow--a{width:280px;height:280px;right:-90px;top:-80px;background:rgba(168,220,200,.7)}
 .hero__glow--b{width:240px;height:240px;left:-100px;bottom:-110px;background:rgba(247,217,196,.65)}
-.hero__inner{max-width:720px;margin:0 auto}
+.hero__inner{position:relative;max-width:720px;margin:0 auto}
 .hero__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hero__kicker{font-size:10px;letter-spacing:.26em;font-weight:700;color:var(--mint-deep);text-transform:uppercase}
+
+/* 히어로 우상단 미니 마스코트 (토실이) */
+.hero__mascot{
+  position:absolute;top:40px;right:0;width:clamp(64px,17.5vw,88px);height:auto;
+  z-index:3;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 10px 16px rgba(31,74,61,.16));
+  animation:mascotFloat 5.2s ease-in-out infinite;
+}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero__mascot{animation:none}}
+@media (min-width:640px){.hero__mascot{top:34px;width:104px}}
 
 .hero__week{
   margin-top:14px;font-family:var(--serif);font-weight:700;
