@@ -1,4 +1,4 @@
-/* 토실이 준비 노트 — 강도완 · 김명주 (2027.04.12) */
+/* 토실이 준비 노트 — 도완 · 명주 (2027.04.12) */
 (() => {
   'use strict';
 
@@ -485,7 +485,7 @@
       note: x.m || ''
     }));
 
-  /* 우리(강도완·김명주) 구매 리스트 — 지인 리스트와 완전히 분리 */
+  /* 우리(도완·명주) 구매 리스트 — 지인 리스트와 완전히 분리 */
   const OUR_ITEMS = [...JPBUY, ...BIRTH3, ...ESSENTIALS, ...COMPANY];
   const shopState = { cat: 'all', status: 'all' };
 
@@ -632,7 +632,7 @@
         { id: 't-voucher', text: '첫만남이용권 신청', note: '원스톱으로 한 번에 · 출생일부터 2년 안에 사용' },
         { id: 't-parent', text: '부모급여 · 아동수당 신청', note: '출생일 포함 60일 안에 → 출생월부터 소급' },
         { id: 't-elec', text: '전기요금 할인 신청', note: '행복출산 원스톱 때 같이 · 아파트는 관리사무소에도 통보' },
-        { id: 't-gift', text: '회사 출산축하선물 신청 (4/12)', note: '출산증명서 → ksh0328@cvpartners.co.kr · 김상훈 010-2789-9576' },
+        { id: 't-gift', text: '회사 출산축하선물 신청 (4/12)', note: '출산증명서 → 사내 인사담당자에게 메일 제출' },
         { id: 't-alarm', text: '출산 후 2·5·7·10일 알림 챙기기', note: '태어났다고 알리면 2·5·7·10일 뒤 알림을 추가' },
         { id: 't-busan', text: '부산형 산후조리비 신청', note: '출생 6개월 안에 쓰고, 1년 안에 보건소·정부24' },
         { id: 't-care3', text: '산모·신생아 건강관리 서비스 신청', note: '퇴원 후 바로 시작하려면 미리 신청' },
@@ -723,8 +723,8 @@
   ];
 
   const CARE_DOCS = [
-    { src: 'assets/luanne-contract.jpg?v=20261125m', title: '예약확인서 원본', sub: '2026. 8. 28 · 루안느 산후조리원' },
-    { src: 'assets/luanne-payment.jpg?v=20261125m', title: '예약금 결제완료', sub: '385,000원 · 김코디 · 신용카드' },
+    { src: 'assets/luanne-contract.jpg?v=20261130p', title: '예약확인서', sub: '2026. 8. 28 · 루안느 산후조리원 · 원본은 비공개 보관' },
+    { src: 'assets/luanne-payment.jpg?v=20261130p', title: '예약금 결제내역', sub: '385,000원 · 신용카드 · 원본은 비공개 보관' },
     { src: 'assets/medi-spa-free.jpg', title: '메디스파 무료 혜택', sub: '룸 타입별 1회 무료 서비스' },
     { src: 'assets/medi-spa-price.jpg', title: '메디스파 요금표', sub: '1회 / 10회 가격' }
   ];

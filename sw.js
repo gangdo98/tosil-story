@@ -9,7 +9,7 @@
 'use strict';
 
 const SITE = 'tosil-story';
-const VERSION = '2026-11-30e';
+const VERSION = '2026-11-30p';
 const CACHE = 'tosil-pwa-' + SITE + '-' + VERSION;
 const LEGACY = ['tosil-pwa-2026-11-29a', 'tosil-pwa-2026-11-29b', 'tosil-pwa-2026-11-29c', 'tosil-pwa-2026-11-29d', 'tosil-pwa-2026-11-29e'];
 const SITE_BASE = new URL('./', self.location.href).pathname;   /* 예: '/', '/fukuoka-trip/' */
@@ -23,14 +23,14 @@ const CORE = [
   './styles.css?v=20261130h',
   './assets/banner-tosil.jpg',
   './friend-list.js?v=20261125d',
-  './app.js?v=20261128d',
+  './app.js?v=20261130p',
   './assets/ultra-20260828-07w4d.jpg',
   './assets/ultra-20260929-12w1d-a.jpg',
   './assets/ultra-20260929-12w1d-b.jpg',
   './assets/ultra-20261017-14w5d.jpg',
   './assets/ultra-20261124-20w1d.jpg',
-  './assets/luanne-contract.jpg?v=20261125m',
-  './assets/luanne-payment.jpg?v=20261125m',
+  './assets/luanne-contract.jpg?v=20261130p',
+  './assets/luanne-payment.jpg?v=20261130p',
   './assets/medi-spa-free.jpg',
   './assets/medi-spa-price.jpg',
   './icon-192.png',
