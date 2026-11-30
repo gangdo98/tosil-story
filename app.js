@@ -723,8 +723,8 @@
   ];
 
   const CARE_DOCS = [
-    { src: 'assets/luanne-contract.jpg?v=20261130p', title: '예약확인서', sub: '2026. 8. 28 · 루안느 산후조리원 · 원본은 비공개 보관' },
-    { src: 'assets/luanne-payment.jpg?v=20261130p', title: '예약금 결제내역', sub: '385,000원 · 신용카드 · 원본은 비공개 보관' },
+    { src: 'assets/luanne-contract.jpg?v=20261130s', title: '예약확인서', sub: '2026. 8. 28 · 루안느 산후조리원 · 원본은 비공개 보관' },
+    { src: 'assets/luanne-payment.jpg?v=20261130s', title: '예약금 결제내역', sub: '385,000원 · 신용카드 · 원본은 비공개 보관' },
     { src: 'assets/medi-spa-free.jpg', title: '메디스파 무료 혜택', sub: '룸 타입별 1회 무료 서비스' },
     { src: 'assets/medi-spa-price.jpg', title: '메디스파 요금표', sub: '1회 / 10회 가격' }
   ];
