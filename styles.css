@@ -655,6 +655,78 @@ ul,ol{padding:0;list-style:none}
   .footer{padding-bottom:78px}
 }
 
+/* ───────── 살 것 상단 · 베이비페어 / 일본 구분 ───────── */
+.fair{
+  margin:0 0 18px;border-radius:22px;overflow:hidden;
+  background:var(--paper);border:1.5px solid var(--mint-200);box-shadow:var(--shadow);
+}
+.fair__top{
+  padding:15px 16px 14px;
+  background:linear-gradient(150deg,#2F7F68,#3E9C82 58%,#5FB99C);
+  color:#F2FBF7;
+}
+.fair__kicker{font-size:9.5px;font-weight:800;letter-spacing:.13em;opacity:.9}
+.fair__title{margin-top:5px;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.fair__sub{margin-top:6px;font-size:11.5px;line-height:1.6;opacity:.92}
+.fair__sub b{font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.5)}
+.fair__meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.fair__meta span{
+  font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);white-space:nowrap;
+}
+.fair__body{padding:14px 15px 15px}
+.fair__ticket{
+  border-radius:14px;padding:11px 12px;
+  background:linear-gradient(120deg,#FBF0D6,#FDF8EE);border:1px solid #F1E1B9;
+}
+.fair__ticket-k{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#8A6A24}
+.fair__ticket-v{margin-top:3px;font-size:13px;font-weight:700;letter-spacing:-.02em;color:#6F4E12;line-height:1.45}
+.fair__ticket-v span{display:inline-block;margin-left:4px;font-size:10px;font-weight:600;color:#9A7A32;letter-spacing:0}
+.fair__ticket-n{margin-top:5px;font-size:10.8px;line-height:1.6;color:#7A6A45}
+.fair__ticket-n b{color:#5F4B12;font-weight:700}
+.fair__btn{
+  display:flex;align-items:center;gap:9px;margin-top:9px;padding:11px 13px;
+  border-radius:13px;background:var(--mint-deep);color:#F4FBF7;text-decoration:none;
+  box-shadow:0 10px 22px -16px rgba(30,90,72,.9);
+  -webkit-tap-highlight-color:transparent;transition:background .16s,transform .16s;
+}
+.fair__btn:hover{background:#276B57}
+.fair__btn:active{transform:scale(.985)}
+.fair__btn-icon{font-size:16px;line-height:1}
+.fair__btn-text{flex:1;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.fair__btn-text span{display:block;margin-top:1px;font-size:10px;font-weight:600;opacity:.82;letter-spacing:0}
+.fair__btn::after{content:"↗";flex:none;font-size:13px;font-weight:800;opacity:.9}
+.fair__h{margin-top:16px;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--mint-deep)}
+.fair__h--sub{margin-top:17px}
+.fair__list{margin-top:8px;display:grid;gap:7px}
+.fair__list > li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:12px;line-height:1.62;color:var(--ink-soft)}
+.fair__list b{font-weight:700;color:var(--ink)}
+.fair__num{
+  display:grid;place-items:center;width:18px;height:18px;margin-top:2px;
+  border-radius:50%;background:var(--mint-deep);color:#F4FBF7;
+  font-size:9.5px;font-weight:800;line-height:1;
+}
+.fair__list em{font-style:normal;font-weight:700;color:#A9633C}
+.fair__list--dot > li{display:block;position:relative;padding-left:11px}
+.fair__list--dot > li::before{
+  content:"";position:absolute;left:2px;top:8px;width:3px;height:3px;border-radius:50%;background:var(--mint);
+}
+.fair__chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.fair__chips li{
+  font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:8px;
+  background:#F6F1E7;color:#7A7264;letter-spacing:-.01em;
+}
+.fair__note{margin-top:13px;font-size:10.8px;line-height:1.6;color:var(--muted)}
+.fair__note b{font-weight:700;color:#1F6B57}
+
+/* 일본·선물 — 베이비페어에서 빼는 품목 */
+.fair--jp{border-color:#DCE5E0;background:linear-gradient(160deg,#F8FBF9,var(--paper))}
+.fair--jp .fair__top{background:linear-gradient(150deg,#EDF4F0,#F8FBF8);color:var(--ink)}
+.fair--jp .fair__kicker{color:var(--mint-deep);opacity:1}
+.fair--jp .fair__title{color:#26463C;font-size:17px}
+.fair--jp .fair__sub{color:var(--muted);opacity:1}
+.fair--jp .fair__sub b{color:#A9633C;border-bottom-color:#E7C9B6}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
