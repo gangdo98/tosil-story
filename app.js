@@ -1069,14 +1069,57 @@
   }
 
   /* ───────────────────────── 7. 이름 · 선물 ───────────────────────── */
-  let names = store.get(KEY.names, []) || [];
-  let gifts = store.get(KEY.gifts, []) || [];
+  /* 두 폰에서 함께 쓰도록 항목마다 시각(t)을 붙여
+     `tosil_story/home/story/names`, `tosil_story/home/story/gifts` 에 둡니다.
+     지운 항목은 { d:1, t } 흔적만 남겨, 다른 폰에 남아 있던 사본이 되살아나지 않게 해요.
+     예전에 이 기기에만 쌓여 있던 배열(localStorage)은 그대로 옮겨 두고,
+     첫 연결 때 DB로 올라갑니다. */
+  const NAMES_PATH = 'tosil_story/home/story/names';
+  const GIFTS_PATH = 'tosil_story/home/story/gifts';
+
+  const newId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  /* 예전 배열 → { id: { ..., t } } 로 */
+  function toMap(raw, make) {
+    if (!raw) return {};
+    if (!Array.isArray(raw)) return typeof raw === 'object' ? raw : {};
+    const now = Date.now();
+    const out = {};
+    raw.forEach((v, i) => {
+      const item = make(v, now - (raw.length - i));
+      if (item) out[newId('i')] = item;
+    });
+    return out;
+  }
+
+  let nameMap = toMap(store.get(KEY.names, null), (v, t) => {
+    const s = typeof v === 'string' ? v.trim() : '';
+    return s ? { v: s, t } : null;
+  });
+  let giftMap = toMap(store.get(KEY.gifts, null), (v, t) => {
+    if (!v || typeof v !== 'object') return null;
+    const from = String(v.from || '').trim();
+    const what = String(v.what || '').trim();
+    return from && what ? { f: from, w: what, t } : null;
+  });
+
+  const saveNames = () => store.set(KEY.names, nameMap);
+  const saveGifts = () => store.set(KEY.gifts, giftMap);
+
+  const mapOf = (kind) => (kind === 'names' ? nameMap : giftMap);
+  const saveMap = (kind) => (kind === 'names' ? saveNames() : saveGifts());
+
+  /* 지운 항목(d)은 빼고, 담은 순서(t)대로 */
+  const liveItems = (map) => Object.keys(map)
+    .filter((id) => map[id] && !map[id].d)
+    .sort((a, b) => (map[a].t || 0) - (map[b].t || 0) || (a < b ? -1 : 1));
 
   function renderNames() {
-    $('#nameList').innerHTML = names.length
-      ? names.map((n, i) => `
-        <span class="namechip">${esc(n)}
-          <button type="button" data-delname="${i}" aria-label="${esc(n)} 지우기">×</button>
+    const ids = liveItems(nameMap);
+    $('#nameList').innerHTML = ids.length
+      ? ids.map((id) => `
+        <span class="namechip">${esc(nameMap[id].v)}
+          <button type="button" data-delname="${esc(id)}" aria-label="${esc(nameMap[id].v)} 지우기">×</button>
         </span>`).join('')
       : `<div class="empty" style="width:100%">
           <p class="empty__icon" aria-hidden="true">✏️</p>
@@ -1088,20 +1131,23 @@
       { from: '이모', what: '아기 수건 세트', ex: true },
       { from: '회사 동료', what: '기저귀 케이크', ex: true }
     ];
-    const rows = gifts.length ? gifts : examples;
+    const giftIds = liveItems(giftMap);
+    const rows = giftIds.length
+      ? giftIds.map((id) => ({ id, from: giftMap[id].f, what: giftMap[id].w }))
+      : examples;
     $('#giftList').innerHTML = `
       <div class="stack">
-        ${rows.map((g, i) => `
+        ${rows.map((g) => `
           <div class="card gift${g.ex ? ' example' : ''}">
             <span class="gift__avatar" aria-hidden="true">${esc((g.from || '?').slice(0, 1))}</span>
             <div class="gift__body">
               <p class="gift__name">${esc(g.from)}${g.ex ? '<span class="example__tag">예시</span>' : ''}</p>
               <p class="gift__what">${esc(g.what)}</p>
             </div>
-            ${g.ex ? '' : `<button class="gift__del" type="button" data-delgift="${i}" aria-label="기록 지우기">×</button>`}
+            ${g.ex ? '' : `<button class="gift__del" type="button" data-delgift="${esc(g.id)}" aria-label="기록 지우기">×</button>`}
           </div>`).join('')}
       </div>
-      ${gifts.length ? '' : '<p class="filter-summary" style="margin-top:10px">예시만 보여드렸어요. 기록을 추가하면 여기에 쌓여요.</p>'}`;
+      ${giftIds.length ? '' : '<p class="filter-summary" style="margin-top:10px">예시만 보여드렸어요. 기록을 추가하면 여기에 쌓여요.</p>'}`;
   }
 
   function bindNames() {
@@ -1110,9 +1156,12 @@
       const input = $('#nameInput');
       const v = input.value.trim();
       if (!v) return;
-      if (names.length >= 12) { toast('후보는 12개까지 담을 수 있어요'); return; }
-      names.push(v);
-      store.set(KEY.names, names);
+      if (liveItems(nameMap).length >= 12) { toast('후보는 12개까지 담을 수 있어요'); return; }
+      const id = newId('n');
+      const item = { v, t: Date.now() };
+      nameMap[id] = item;
+      saveNames();
+      pushItem('names', id, item);
       input.value = '';
       renderNames();
       toast('이름 후보에 담았어요');
@@ -1121,8 +1170,12 @@
     $('#nameList').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-delname]');
       if (!btn) return;
-      names.splice(Number(btn.dataset.delname), 1);
-      store.set(KEY.names, names);
+      const id = btn.dataset.delname;
+      if (!nameMap[id]) return;
+      const item = { d: 1, t: Date.now() };
+      nameMap[id] = item;
+      saveNames();
+      pushItem('names', id, item);
       renderNames();
     });
 
@@ -1131,8 +1184,11 @@
       const from = $('#giftFrom').value.trim();
       const what = $('#giftWhat').value.trim();
       if (!from || !what) { toast('누가 · 무엇을 둘 다 적어 주세요'); return; }
-      gifts.push({ from, what });
-      store.set(KEY.gifts, gifts);
+      const id = newId('g');
+      const item = { f: from, w: what, t: Date.now() };
+      giftMap[id] = item;
+      saveGifts();
+      pushItem('gifts', id, item);
       $('#giftFrom').value = '';
       $('#giftWhat').value = '';
       renderNames();
@@ -1142,8 +1198,12 @@
     $('#giftList').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-delgift]');
       if (!btn) return;
-      gifts.splice(Number(btn.dataset.delgift), 1);
-      store.set(KEY.gifts, gifts);
+      const id = btn.dataset.delgift;
+      if (!giftMap[id]) return;
+      const item = { d: 1, t: Date.now() };
+      giftMap[id] = item;
+      saveGifts();
+      pushItem('gifts', id, item);
       renderNames();
     });
   }
@@ -1161,6 +1221,8 @@
   const FB_PATH = 'tosil_story/state/checks';
   const SYNC_ON = '실시간 동기화 중';
   const sync = { ref: null, timer: null, applying: false };
+  /* 이름 · 선물 목록도 같은 RTDB 로 맞춰요 (허용된 경로: tosil_story/home 아래) */
+  const syncRefs = { names: null, gifts: null };
 
   function paintSync(state, text, title) {
     const el = $('#syncState');
@@ -1205,6 +1267,64 @@
     if (!quiet) toast('다른 폰에서 바뀐 체크를 맞췄어요');
   }
 
+  /* 이름 후보 · 선물 기록 한 건을 두 폰에 함께 남겨요 */
+  function pushItem(kind, id, item) {
+    const ref = syncRefs[kind];
+    if (!ref) return;   // 아직 연결 전 — 연결되면 첫 수신 때 이 기기 것만 올려요
+    try {
+      ref.child(id).set(item).catch(() => {
+        toast('지금은 이 기기에만 저장했어요');
+      });
+    } catch (e) { /* 오프라인이면 localStorage에만 남아요 */ }
+  }
+
+  /* 이름 · 선물 목록 수신: 항목마다 시각(t)이 더 새것을 따르고,
+     이 기기에만 있는 항목은 DB로 올려요. */
+  const itemKey = (kind, it) => (kind === 'names' ? it.v : it.f + '\u0000' + it.w);
+
+  function bindSyncList(kind, ref) {
+    syncRefs[kind] = ref;
+    ref.on('value', (snap) => {
+      const val = snap.val();
+      const remote = val && typeof val === 'object' ? val : {};
+      const local = mapOf(kind);
+      let changed = false;
+
+      Object.keys(remote).forEach((id) => {
+        const r = remote[id];
+        if (!r || typeof r !== 'object') return;
+        const l = local[id];
+        if (l && (Number(l.t) || 0) > (Number(r.t) || 0)) return;   // 이 기기 것이 더 새로움
+        if (!l || l.v !== r.v || l.f !== r.f || l.w !== r.w || !!l.d !== !!r.d) {
+          local[id] = r;
+          changed = true;
+        }
+      });
+
+      const seen = {};
+      Object.keys(remote).forEach((id) => {
+        const r = remote[id];
+        if (r && typeof r === 'object' && !r.d) seen[itemKey(kind, r)] = true;
+      });
+
+      const patch = {};
+      Object.keys(local).forEach((id) => {
+        if (id in remote) return;
+        if (!local[id].d && seen[itemKey(kind, local[id])]) {
+          delete local[id];   // 다른 폰에 이미 같은 항목이 있어요
+          changed = true;
+          return;
+        }
+        patch[id] = local[id];
+      });
+      if (Object.keys(patch).length) ref.update(patch).catch(() => {});
+      if (changed) { saveMap(kind); renderNames(); }
+    }, (err) => {
+      console.warn('[tosil] ' + kind + ' 동기화 실패', err && err.code);
+      if (err && err.code === 'PERMISSION_DENIED') toast('이름 목록은 이 기기에만 저장돼요');
+    });
+  }
+
   function pushCheck(id, on) {
     if (!sync.ref || sync.applying) return;
     try {
@@ -1223,6 +1343,8 @@
       const app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FB_CONFIG);
       const db = firebase.database(app);
       sync.ref = db.ref(FB_PATH);
+      bindSyncList('names', db.ref(NAMES_PATH));
+      bindSyncList('gifts', db.ref(GIFTS_PATH));
 
       db.ref('.info/connected').on('value', (snap) => {
         const on = snap.val() === true;
