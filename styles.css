@@ -138,7 +138,7 @@ ul,ol{padding:0;list-style:none}
 /* ───────── 탭 ───────── */
 .tabs{
   position:sticky;top:0;z-index:60;
-  display:grid;grid-template-columns:repeat(8,1fr);gap:2px;
+  display:grid;grid-template-columns:repeat(7,1fr);gap:2px;
   padding:6px max(6px,env(safe-area-inset-left)) 6px max(6px,env(safe-area-inset-right));
   background:rgba(251,246,236,.94);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
@@ -159,7 +159,7 @@ ul,ol{padding:0;list-style:none}
   .tab__icon{font-size:15px}
 }
 @media (min-width:700px){
-  .tabs{grid-template-columns:repeat(8,minmax(0,124px));justify-content:center;gap:6px;padding:8px 16px}
+  .tabs{grid-template-columns:repeat(7,minmax(0,124px));justify-content:center;gap:6px;padding:8px 16px}
   .tab{font-size:12px;padding:8px 6px}
   .tab__icon{font-size:19px}
 }
@@ -731,3 +731,13 @@ ul,ol{padding:0;list-style:none}
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
 }
+
+/* ───────── 위쪽 이동 버튼 (출생 전 · 메인) ───────── */
+.hero__nav{display:inline-flex;align-items:center;gap:6px}
+.backbtn{
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  padding:6px 11px 6px 9px;border-radius:999px;font-size:11.5px;font-weight:700;
+  color:#8E3F53;background:rgba(255,255,255,.78);border:1px solid rgba(184,90,112,.26);
+  -webkit-tap-highlight-color:transparent;
+}
+.backbtn:hover{background:#fff}

@@ -730,12 +730,6 @@
   ];
 
   function renderHospital() {
-    $('#careGallery').innerHTML = CARE_DOCS.map((d) => `
-      <a class="gal__item" href="${d.src}" target="_blank" rel="noopener">
-        <img src="${d.src}" alt="${esc(d.title)}" loading="lazy">
-        <span class="gal__cap"><b>${esc(d.title)}</b>${esc(d.sub)}</span>
-      </a>`).join('');
-
     $('#exams').innerHTML = EXAMS.map((e) => `
       <article class="card exam">
         <div class="exam__week">${e.week}<small>주</small></div>
@@ -1564,7 +1558,7 @@
   }
 
   /* ───────────────────────── 탭 ───────────────────────── */
-  const TABS = ['photo', 'leave', 'shop', 'task', 'hospital', 'money', 'bag', 'names'];
+  const TABS = ['photo', 'leave', 'shop', 'task', 'hospital', 'bag', 'names'];
 
   function showTab(id, save = true, scroll = true) {
     if (!TABS.includes(id)) id = 'photo';
@@ -1648,7 +1642,6 @@
     renderShop();
     renderTasks();
     renderHospital();
-    renderMoney();
     renderBag();
     renderNames();
     bindNames();
