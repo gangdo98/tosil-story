@@ -741,3 +741,64 @@ ul,ol{padding:0;list-style:none}
   -webkit-tap-highlight-color:transparent;
 }
 .backbtn:hover{background:#fff}
+
+/* ───────── 출산가방 편집 · 카테고리별 추가 ───────── */
+.bag-tools{margin-bottom:12px}
+.bag-tools__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bag-tools__hint{font-size:11px;color:var(--muted);letter-spacing:.01em}
+.bag-chip{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink-soft);
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);
+  -webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,color .16s;
+}
+.bag-chip:hover{background:#F8F1E4}
+.bag-chip.is-on{background:#FBE4DE;border-color:var(--rose);color:#8E4030}
+.bag-chip__n{font-size:10.5px;font-weight:700;color:var(--muted)}
+.bag-banner{
+  margin-top:11px;padding:11px 13px;border-radius:14px;
+  background:#FCEBE5;border:1px solid #F0CBBF;color:#7E3A2B;
+  font-size:12px;line-height:1.6;
+}
+.bag-banner b{color:#8E4030}
+.bag-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bag-actions--foot{margin-top:16px;margin-bottom:4px}
+.btn--sm{padding:9px 13px;border-radius:11px;font-size:12px}
+.btn--rose{background:#C4603F}
+.btn--rose:hover{background:#A94F31}
+.btn--rose:disabled{background:#E4C8BC;color:#FFF8F4;cursor:default;transform:none}
+.btn--ghost{background:var(--paper);color:var(--ink-soft);border:1px solid var(--line)}
+.btn--ghost:hover{background:#F7F1E6}
+.stage__side{display:flex;flex:none;align-items:center;gap:8px}
+.stage__add{
+  flex:none;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  color:var(--mint-deep);background:var(--mint-50);border:1px solid var(--mint-100);
+  -webkit-tap-highlight-color:transparent;
+}
+.stage__add:hover{background:var(--mint-100)}
+.bag-add{display:grid;grid-template-columns:1fr auto auto;gap:7px;margin:10px 0 4px}
+.bag-add__text{grid-column:1 / -1}
+.bag-add .input{padding:9px 11px;border-radius:11px;font-size:12.5px}
+.stage--edit{background:#FFFCFA;border-color:#F3DAD1}
+.chk__star{font-style:normal;margin-left:5px;font-size:13px;line-height:1;text-decoration:none}
+.chk__custom{
+  display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;
+  background:var(--mint-50);color:#3E7A68;font-size:9.5px;font-weight:700;vertical-align:1px;
+  text-decoration:none;
+}
+.chk--del .chk__box{border-color:#E7C3B6;background:#FFFBF9}
+.chk--del input:checked + .chk__box{background:#C4603F;border-color:#C4603F;color:#fff}
+.chk--del input:checked ~ .chk__text{color:#A5563C;text-decoration:line-through;text-decoration-color:#E0A995}
+.chk--del input:focus-visible + .chk__box{outline-color:#C4603F}
+.bag-restore{
+  margin-bottom:14px;padding:13px 14px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.bag-restore__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.bag-restore__title{font-size:12.5px;font-weight:700;color:var(--ink)}
+.bag-restore__row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:12px}
+.bag-restore__row:first-of-type{border-top:0}
+.bag-restore__g{flex:none;width:76px;font-size:10px;color:var(--muted);letter-spacing:-.01em}
+.bag-restore__t{flex:1;min-width:0;line-height:1.5;word-break:keep-all}
+.bag-restore__btn{flex:none;font-size:11px;font-weight:700;color:var(--mint-deep);padding:3px 6px}
+.bag-restore__btn:hover{text-decoration:underline}

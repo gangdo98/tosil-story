@@ -15,7 +15,9 @@
     check: 'tosil.checks.v1',
     memo: 'tosil.memo.v1',
     names: 'tosil.names.v1',
-    gifts: 'tosil.gifts.v1'
+    gifts: 'tosil.gifts.v1',
+    bagCustom: 'tosil.bagCustom.v1',
+    bagDeleted: 'tosil.bagDeleted.v1'
   };
 
   const store = {
@@ -960,8 +962,9 @@
     {
       id: 'bag-birth', title: '출산 직후 바로 쓸 것', icon: '🩹', items: [
         { id: 'b-x1', text: '헤겐 PPSU 애착 젖병 트윈 세트 4P', note: '150ml 2P + 240ml 2P' },
-        { id: 'b-x2', text: '솔리디아 압박스타킹 94,250원', note: '발등 덮고 무릎 위 · 제왕절개 대비' },
-        { id: 'b-x3', text: 'Mom+ 제왕절개 복대', note: '이중 고정' }
+        { id: 'b-x2', text: '솔리디아 압박스타킹 94,250원', note: '발등 덮고 무릎 위 · 제왕절개 대비', star: true },
+        { id: 'b-x3', text: 'Mom+ 제왕절개 복대', note: '이중 고정' },
+        { id: 'b-x4', text: '제왕 흉터 관리용품 (겔시트 · 연고)', note: '제왕절개 시' }
       ]
     },
     {
@@ -989,9 +992,26 @@
         { id: 'b-m9', text: '수면양말 · 보호자 침구' },
         { id: 'b-m10', text: '롤휴지 · 핸드워시' },
         { id: 'b-m11', text: '휴대폰 충전기 · 보조배터리 · 멀티탭' },
-        { id: 'b-m12', text: '손목보호대 · 마스크' },
+        { id: 'b-m12', text: '손목보호대 · 마스크', star: true },
         { id: 'b-m13', text: '산모용 영양제 · 붓기차' },
-        { id: 'b-m14', text: '아이패드 · 에어팟' }
+        { id: 'b-m14', text: '아이패드 · 에어팟', star: true },
+        { id: 'b-m15', text: '맘스안심팬티' },
+        { id: 'b-m16', text: '생리대 (오버나이트 · 대형/중형)' },
+        { id: 'b-m17', text: '무압박 양말' },
+        { id: 'b-m18', text: '레깅스 · 잠옷 바지', note: '원피스 병원복 안에 입기 좋아요' },
+        { id: 'b-m19', text: '가그린 · 튼살크림 · 립밤' },
+        { id: 'b-m20', text: '마이비데 · 바디샤워티슈' },
+        { id: 'b-m21', text: '가슴 냉온찜질팩' },
+        { id: 'b-m22', text: '양배추 가슴팩', note: '개인 선택' },
+        { id: 'b-m23', text: '일회용 수세미' },
+        { id: 'b-m24', text: '가습기', note: '병실 건조 대비' },
+        { id: 'b-m25', text: '풀리오 다리 마사지기', note: '있다면 챙기면 좋아요', star: true },
+        { id: 'b-m26', text: '세탁 캡슐세제', note: '조리원 세탁기 이용 시' },
+        { id: 'b-m27', text: '퇴원복' },
+        { id: 'b-m28', text: '도넛방석', note: '자연분만 · 병원/조리원 제공 확인' },
+        { id: 'b-m29', text: '좌욕판 · 좌욕젤', note: '자연분만 · 보통 병원 구매' },
+        { id: 'b-m30', text: '지노베니탄 질세정제', note: '자연분만 · 보통 병원 구매' },
+        { id: 'b-m31', text: '마데카솔 분말', note: '자연분만 · 보통 병원 구매' }
       ]
     },
     {
@@ -1004,7 +1024,14 @@
         { id: 'b-b6', text: '손싸개 · 양말 · 모자' },
         { id: 'b-b7', text: '젖병 · 분유 (병원 지시 시)' },
         { id: 'b-b8', text: '로션 · 크림' },
-        { id: 'b-b9', text: '초점책 · 장난감' }
+        { id: 'b-b9', text: '초점책 · 장난감' },
+        { id: 'b-b10', text: '디데이 달력' },
+        { id: 'b-b11', text: 'D판테놀' },
+        { id: 'b-b12', text: '아기 영양제 (비타민D · 유산균)', note: '병원 지정 여부 확인 후 미리 구매 추천' },
+        { id: 'b-b13', text: '가제손수건 10장 · 천기저귀 2장' },
+        { id: 'b-b14', text: '쪽쪽이' },
+        { id: 'b-b15', text: '온습도계' },
+        { id: 'b-b16', text: '스와들파우치 / 스와들업', note: '모자동실 시 유용' }
       ]
     },
     {
@@ -1014,52 +1041,331 @@
         { id: 'b-d3', text: '간식 · 물' },
         { id: 'b-d4', text: '현금 · 카드' },
         { id: 'b-d5', text: '카시트 (퇴원길)' },
-        { id: 'b-d6', text: '가족 연락처 메모' }
+        { id: 'b-d6', text: '가족 연락처 메모' },
+        { id: 'b-d7', text: '보호자 개인수건' },
+        { id: 'b-d8', text: '보호자 세면도구' },
+        { id: 'b-d9', text: '보호자 슬리퍼' }
       ]
     },
     {
       id: 'bag-doc', title: '서류', icon: '📄', items: [
-        { id: 'b-s1', text: '신분증 (부부 모두)' },
-        { id: 'b-s2', text: '산모수첩' },
+        { id: 'b-s1', text: '신분증 (부부 모두)', star: true },
+        { id: 'b-s2', text: '산모수첩', star: true },
         { id: 'b-s3', text: '건강보험증 · 국민행복카드' },
         { id: 'b-s4', text: '출생신고서 (병원 작성분)' },
         { id: 'b-s5', text: '가족관계증명서 (필요 시)' },
-        { id: 'b-s6', text: '보호자 연락처' }
+        { id: 'b-s6', text: '보호자 연락처' },
+        { id: 'b-s7', text: '병원 분만 안내서' }
       ]
     }
   ];
 
+  /* 직접 추가한 항목은 { g: 카테고리, x: 이름, n: 메모, t } 로,
+     지운 흔적은 { d: 1, t } 로 남겨 다른 폰에 남은 사본이 되살아나지 않게 해요.
+     기본 항목을 지운 흔적은 bagDeleted 에만 남고, 복구하면 { d: 0, t } 로 덮어써요. */
+  let bagCustom = store.get(KEY.bagCustom, {}) || {};
+  let bagDeleted = store.get(KEY.bagDeleted, {}) || {};
+  const bagMap = (kind) => (kind === 'custom' ? bagCustom : bagDeleted);
+  const saveBagMap = (kind) => store.set(kind === 'custom' ? KEY.bagCustom : KEY.bagDeleted, bagMap(kind));
+
+  const bagState = { edit: false, sel: new Set(), add: null, restore: false, draft: {} };
+
+  const bagBaseDeleted = (id) => !!(bagDeleted[id] && bagDeleted[id].d);
+
+  /* 카테고리별 실제 목록 = 기본 항목(지운 것 제외) + 직접 추가한 항목(담은 순서) */
+  function bagItems(gid) {
+    const g = BAG.find((x) => x.id === gid);
+    const base = (g ? g.items : [])
+      .filter((it) => !bagBaseDeleted(it.id))
+      .map((it) => ({ id: it.id, text: it.text, note: it.note || '', star: !!it.star, custom: false }));
+    const custom = Object.keys(bagCustom)
+      .filter((id) => bagCustom[id] && !bagCustom[id].d && bagCustom[id].g === gid)
+      .sort((a, b) => (Number(bagCustom[a].t) || 0) - (Number(bagCustom[b].t) || 0))
+      .map((id) => ({
+        id, text: bagCustom[id].x, note: bagCustom[id].n || '', star: false, custom: true
+      }));
+    return base.concat(custom);
+  }
+
+  const bagAll = () => BAG.map((g) => ({ g, items: bagItems(g.id) }));
+
+  /* 지운 항목(기본 + 직접 추가)을 복구 목록으로 */
+  function bagDeletedList() {
+    const out = [];
+    Object.keys(bagDeleted).forEach((id) => {
+      const e = bagDeleted[id];
+      if (!e || !e.d) return;
+      let base = null;
+      let grp = '';
+      BAG.forEach((g) => {
+        const f = g.items.find((it) => it.id === id);
+        if (f) { base = f; grp = g.title; }
+      });
+      out.push({ id, text: base ? base.text : id, group: grp, t: Number(e.t) || 0 });
+    });
+    Object.keys(bagCustom).forEach((id) => {
+      const c = bagCustom[id];
+      if (!c || !c.d) return;
+      const g = BAG.find((x) => x.id === c.g);
+      out.push({ id, text: c.x || '(이름 없음)', group: g ? g.title : '', t: Number(c.t) || 0 });
+    });
+    return out.sort((a, b) => a.t - b.t);
+  }
+
+  function bagItemHTML(it) {
+    const star = it.star ? '<span class="chk__star" title="출발 직전에 챙기기">⭐</span>' : '';
+    const custom = it.custom ? '<span class="chk__custom">직접 추가</span>' : '';
+    const note = it.note ? `<span class="chk__note">${esc(it.note)}</span>` : '';
+    const text = `<span class="chk__text">${esc(it.text)}${star}${custom}${note}</span>`;
+    if (bagState.edit) {
+      return `<label class="chk chk--del">
+        <input type="checkbox" data-delpick="${esc(it.id)}" ${bagState.sel.has(it.id) ? 'checked' : ''}>
+        <span class="chk__box" aria-hidden="true">✓</span>${text}</label>`;
+    }
+    return `<label class="chk">
+      <input type="checkbox" data-chk="${esc(it.id)}" ${checks[it.id] ? 'checked' : ''}>
+      <span class="chk__box" aria-hidden="true">✓</span>${text}</label>`;
+  }
+
+  function bagAddFormHTML(gid) {
+    if (bagState.add !== gid) return '';
+    const d = bagState.draft[gid] || {};
+    return `<form class="bag-add" data-addform="${esc(gid)}" autocomplete="off">
+      <input class="input bag-add__text" name="x" type="text" maxlength="40" placeholder="항목 이름 (예: 수유 쿠션)" aria-label="새 항목 이름" value="${esc(d.x || '')}" required>
+      <input class="input" name="n" type="text" maxlength="40" placeholder="메모 (선택)" aria-label="새 항목 메모" value="${esc(d.n || '')}">
+      <button class="btn btn--sm" type="submit">추가</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-bag-addclose="1">취소</button>
+    </form>`;
+  }
+
   function renderBag() {
-    const allIds = BAG.flatMap((g) => g.items.map((i) => i.id));
+    const groups = bagAll();
+    const allIds = groups.flatMap((x) => x.items.map((i) => i.id));
     const done = checkedCount(allIds);
-    const pct = Math.round((done / allIds.length) * 100);
+    const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
+    const dels = bagDeletedList();
+    const starCount = groups.reduce((n, x) => n + x.items.filter((i) => i.star).length, 0);
+
     $('#bagTotal').innerHTML = `
       <p class="totalbar__num">${done} / ${allIds.length}</p>
       <div class="bar"><span style="width:${pct}%"></span></div>
       <p class="totalbar__text">${pct}% 챙겼어요</p>`;
 
-    $('#bagGroups').innerHTML = BAG.map((g) => {
-      const ids = g.items.map((i) => i.id);
+    $('#bagTools').innerHTML = `
+      <div class="bag-tools__row">
+        <button type="button" class="bag-chip${bagState.edit ? ' is-on' : ''}" data-bag-edit="1" aria-pressed="${bagState.edit ? 'true' : 'false'}">✏️ ${bagState.edit ? '편집 중' : '편집'}</button>
+        <button type="button" class="bag-chip" data-bag-restore="1" aria-expanded="${bagState.restore ? 'true' : 'false'}">↩️ 삭제 항목 복구${dels.length ? ` <span class="bag-chip__n">${dels.length}</span>` : ''}</button>
+        <span class="bag-tools__hint">⭐ 출발 직전에 챙기기${starCount ? ` ${starCount}개` : ''}</span>
+      </div>
+      ${bagState.edit ? `
+        <div class="bag-banner" role="status">지울 항목을 체크한 뒤 아래 <b>선택 삭제</b> 버튼을 누르세요. 지금은 챙김 체크 대신 지울 항목을 고르는 중이에요.</div>
+        <div class="bag-actions">
+          <button type="button" class="btn btn--rose" data-bag-del="1" ${bagState.sel.size ? '' : 'disabled'}>선택 삭제 (<span class="js-bagsel">${bagState.sel.size}</span>개)</button>
+          <button type="button" class="btn btn--ghost" data-bag-done="1">완료</button>
+        </div>` : ''}`;
+
+    $('#bagRestore').innerHTML = bagState.restore ? `
+      <div class="bag-restore">
+        <div class="bag-restore__head">
+          <p class="bag-restore__title">지운 항목 ${dels.length}개</p>
+          ${dels.length ? '<button type="button" class="btn btn--ghost btn--sm" data-bag-undoall="1">전체 복구</button>' : ''}
+        </div>
+        ${dels.length ? dels.map((d) => `
+          <div class="bag-restore__row">
+            <span class="bag-restore__g">${esc(d.group)}</span>
+            <span class="bag-restore__t">${esc(d.text)}</span>
+            <button type="button" class="bag-restore__btn" data-bag-undo="${esc(d.id)}">복구</button>
+          </div>`).join('')
+        : '<p class="empty__body" style="padding:4px 0">지운 항목이 없어요.</p>'}
+      </div>` : '';
+
+    $('#bagGroups').innerHTML = groups.map(({ g, items }) => {
+      const ids = items.map((i) => i.id);
       const d = checkedCount(ids);
-      const p = Math.round((d / ids.length) * 100);
+      const p = ids.length ? Math.round((d / ids.length) * 100) : 0;
       return `
-        <section class="stage">
+        <section class="stage${bagState.edit ? ' stage--edit' : ''}">
           <div class="stage__head">
             <div>
               <h3 class="stage__title">${g.icon} ${g.title}</h3>
-              <p class="stage__sub">${ids.length}개</p>
+              <p class="stage__sub">${items.length}개</p>
             </div>
-            <span class="stage__count">${d}/${ids.length}</span>
+            <div class="stage__side">
+              <span class="stage__count">${d}/${items.length}</span>
+              ${bagState.edit ? '' : `<button type="button" class="stage__add" data-bag-add="${esc(g.id)}">+ 추가</button>`}
+            </div>
           </div>
+          ${bagState.edit ? '' : bagAddFormHTML(g.id)}
           <div class="bar"><span style="width:${p}%"></span></div>
-          ${g.items.map((it) => `
-            <label class="chk">
-              <input type="checkbox" data-chk="${it.id}" ${checks[it.id] ? 'checked' : ''}>
-              <span class="chk__box" aria-hidden="true">✓</span>
-              <span class="chk__text">${esc(it.text)}${it.note ? `<span class="chk__note">${esc(it.note)}</span>` : ''}</span>
-            </label>`).join('')}
+          ${items.map(bagItemHTML).join('') || '<p class="empty__body" style="padding:12px 2px">항목이 없어요. + 추가로 채워 보세요.</p>'}
         </section>`;
     }).join('');
+
+    $('#bagFoot').innerHTML = bagState.edit ? `
+      <div class="bag-actions bag-actions--foot">
+        <button type="button" class="btn btn--rose" data-bag-del="1" ${bagState.sel.size ? '' : 'disabled'}>선택 삭제 (<span class="js-bagsel">${bagState.sel.size}</span>개)</button>
+        <button type="button" class="btn btn--ghost" data-bag-done="1">완료</button>
+      </div>` : '';
+  }
+
+  function updateBagSel() {
+    $$('.js-bagsel').forEach((el) => { el.textContent = bagState.sel.size; });
+    $$('[data-bag-del]').forEach((b) => { b.disabled = !bagState.sel.size; });
+  }
+
+  /* 고친 내용을 두 폰에 함께 남겨요 (연결 전이면 이 기기에만) */
+  function bagPush(kind, id, item) {
+    const ref = bagRefs[kind];
+    if (!ref) return;
+    try {
+      ref.child(id).set(item).catch(() => toast('지금은 이 기기에만 저장했어요'));
+    } catch (e) { /* 오프라인이면 localStorage에만 남아요 */ }
+  }
+
+  function bagAdd(gid, x, n) {
+    const v = String(x || '').trim();
+    if (!v) return false;
+    if (bagItems(gid).some((it) => it.text === v)) { toast('이미 있는 항목이에요'); return false; }
+    const id = 'b-c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const item = { g: gid, x: v, n: String(n || '').trim(), t: Date.now() };
+    bagCustom[id] = item;
+    saveBagMap('custom');
+    bagPush('custom', id, item);
+    return true;
+  }
+
+  function bagDelete(ids) {
+    const t0 = Date.now();
+    ids.forEach((id, i) => {
+      const t = t0 + i;
+      if (bagCustom[id]) {
+        const c = bagCustom[id];
+        const next = { g: c.g, x: c.x, n: c.n || '', d: 1, t };
+        bagCustom[id] = next;
+        bagPush('custom', id, next);
+      } else {
+        const next = { d: 1, t };
+        bagDeleted[id] = next;
+        bagPush('deleted', id, next);
+      }
+    });
+    saveBagMap('custom');
+    saveBagMap('deleted');
+  }
+
+  function bagRestore(id) {
+    const t = Date.now();
+    if (bagCustom[id]) {
+      const c = bagCustom[id];
+      const next = { g: c.g, x: c.x, n: c.n || '', t };
+      bagCustom[id] = next;
+      bagPush('custom', id, next);
+    } else {
+      const next = { d: 0, t };
+      bagDeleted[id] = next;
+      bagPush('deleted', id, next);
+    }
+    saveBagMap('custom');
+    saveBagMap('deleted');
+    renderBag();
+    toast('되살렸어요');
+  }
+
+  function bindBag() {
+    const panel = $('#panel-bag');
+    if (!panel) return;
+
+    panel.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bag-edit],[data-bag-done],[data-bag-del],[data-bag-restore],[data-bag-add],[data-bag-addclose],[data-bag-undo],[data-bag-undoall]');
+      if (!btn) return;
+
+      if (btn.hasAttribute('data-bag-edit')) {
+        bagState.edit = !bagState.edit;
+        bagState.sel.clear();
+        bagState.add = null;
+        if (bagState.edit) bagState.restore = false;
+        renderBag();
+        return;
+      }
+      if (btn.hasAttribute('data-bag-done')) {
+        bagState.edit = false;
+        bagState.sel.clear();
+        renderBag();
+        return;
+      }
+      if (btn.hasAttribute('data-bag-del')) {
+        const ids = [...bagState.sel];
+        if (!ids.length) return;
+        bagDelete(ids);
+        bagState.sel.clear();
+        renderBag();
+        toast(ids.length + '개를 지웠어요 · "삭제 항목 복구"로 되살릴 수 있어요');
+        return;
+      }
+      if (btn.hasAttribute('data-bag-restore')) {
+        bagState.restore = !bagState.restore;
+        renderBag();
+        return;
+      }
+      if (btn.hasAttribute('data-bag-add')) {
+        const gid = btn.getAttribute('data-bag-add');
+        bagState.add = bagState.add === gid ? null : gid;
+        if (!bagState.draft[gid]) bagState.draft[gid] = { x: '', n: '' };
+        renderBag();
+        const inp = $('[data-addform="' + gid + '"] .bag-add__text');
+        if (inp) inp.focus();
+        return;
+      }
+      if (btn.hasAttribute('data-bag-addclose')) {
+        bagState.add = null;
+        renderBag();
+        return;
+      }
+      if (btn.hasAttribute('data-bag-undo')) {
+        bagRestore(btn.getAttribute('data-bag-undo'));
+        return;
+      }
+      if (btn.hasAttribute('data-bag-undoall')) {
+        const all = bagDeletedList();
+        all.forEach((d) => bagRestore(d.id));
+        renderBag();
+        toast(all.length + '개를 되살렸어요');
+      }
+    });
+
+    panel.addEventListener('change', (e) => {
+      const pick = e.target.closest('[data-delpick]');
+      if (!pick) return;
+      const id = pick.getAttribute('data-delpick');
+      if (pick.checked) bagState.sel.add(id);
+      else bagState.sel.delete(id);
+      updateBagSel();
+    });
+
+    /* 다시 그려도 입력하던 내용이 날아가지 않게 적어 둬요 */
+    panel.addEventListener('input', (e) => {
+      const form = e.target.closest('[data-addform]');
+      if (!form) return;
+      const gid = form.getAttribute('data-addform');
+      bagState.draft[gid] = {
+        x: form.querySelector('.bag-add__text').value,
+        n: form.querySelector('input[name="n"]').value
+      };
+    });
+
+    panel.addEventListener('submit', (e) => {
+      const form = e.target.closest('[data-addform]');
+      if (!form) return;
+      e.preventDefault();
+      const gid = form.getAttribute('data-addform');
+      const x = form.querySelector('.bag-add__text').value;
+      const n = form.querySelector('input[name="n"]').value;
+      if (!bagAdd(gid, x, n)) return;
+      bagState.draft[gid] = { x: '', n: '' };
+      bagState.add = null;
+      renderBag();
+      toast('목록에 추가했어요');
+    });
   }
 
   /* ───────────────────────── 7. 이름 · 선물 ───────────────────────── */
@@ -1217,6 +1523,10 @@
   const sync = { ref: null, timer: null, applying: false };
   /* 이름 · 선물 목록도 같은 RTDB 로 맞춰요 (허용된 경로: tosil_story/home 아래) */
   const syncRefs = { names: null, gifts: null };
+  /* 출산가방 직접 추가(bagCustom)·지운 흔적(bagDeleted)도 같은 RTDB 아래에 둬요 */
+  const BAG_CUSTOM_PATH = 'tosil_story/home/story/bagCustom';
+  const BAG_DELETED_PATH = 'tosil_story/home/story/bagDeleted';
+  const bagRefs = { custom: null, deleted: null };
 
   function paintSync(state, text, title) {
     const el = $('#syncState');
@@ -1319,6 +1629,41 @@
     });
   }
 
+  /* 출산가방 목록도 항목마다 시각(t)이 더 새것을 따르게 맞춰요 */
+  const bagSameEntry = (a, b) => !!a && !!b
+    && a.g === b.g && a.x === b.x && (a.n || '') === (b.n || '') && !!a.d === !!b.d;
+
+  function bindSyncBag(kind, ref) {
+    bagRefs[kind] = ref;
+    ref.on('value', (snap) => {
+      const val = snap.val();
+      const remote = val && typeof val === 'object' ? val : {};
+      const local = bagMap(kind);
+      const patch = {};
+      let changed = false;
+
+      Object.keys(remote).forEach((id) => {
+        const r = remote[id];
+        if (!r || typeof r !== 'object') return;
+        const l = local[id];
+        const lt = Number(l && l.t) || 0;
+        const rt = Number(r.t) || 0;
+        if (l && lt >= rt) {
+          if (lt > rt && !bagSameEntry(l, r)) patch[id] = l;
+          return;
+        }
+        local[id] = r;
+        changed = true;
+      });
+
+      Object.keys(local).forEach((id) => { if (!(id in remote)) patch[id] = local[id]; });
+      if (Object.keys(patch).length) ref.update(patch).catch(() => {});
+      if (changed) { saveBagMap(kind); renderBag(); }
+    }, (err) => {
+      console.warn('[tosil] ' + kind + ' 동기화 실패', err && err.code);
+    });
+  }
+
   function pushCheck(id, on) {
     if (!sync.ref || sync.applying) return;
     try {
@@ -1339,6 +1684,8 @@
       sync.ref = db.ref(FB_PATH);
       bindSyncList('names', db.ref(NAMES_PATH));
       bindSyncList('gifts', db.ref(GIFTS_PATH));
+      bindSyncBag('custom', db.ref(BAG_CUSTOM_PATH));
+      bindSyncBag('deleted', db.ref(BAG_DELETED_PATH));
 
       db.ref('.info/connected').on('value', (snap) => {
         const on = snap.val() === true;
@@ -1644,6 +1991,7 @@
     renderHospital();
     renderBag();
     renderNames();
+    bindBag();
     bindNames();
     bindTabs();
     bindListEvents();
